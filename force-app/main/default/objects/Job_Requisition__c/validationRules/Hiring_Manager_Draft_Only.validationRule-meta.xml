@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hiring_Manager_Draft_Only</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  ISNEW(),
+  $Profile.Name = &quot;TalentBridge Hiring Manager&quot;,
+  OR(
+    NOT(ISPICKVAL(Status__c, &quot;Draft&quot;)),
+    Hiring_Manager__c &lt;&gt; $User.Id
+  )
+)</errorConditionFormula>
+    <errorMessage>Hiring managers can only create Draft requisitions for themselves.</errorMessage>
+</ValidationRule>

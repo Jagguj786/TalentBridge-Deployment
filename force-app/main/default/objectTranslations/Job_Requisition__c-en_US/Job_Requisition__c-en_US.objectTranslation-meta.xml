@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Job Requisition</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Job Requisitions</value>
+    </caseValues>
+    <layouts>
+        <layout>Job Requisition Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Job Requisition Layout - Recruiting Manager</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Hiring managers can only create Draft requisitions for themselves. --></errorMessage>
+        <name>Hiring_Manager_Draft_Only</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Openings must be at least 1. --></errorMessage>
+        <name>Openings_Positive</name>
+    </validationRules>
+</CustomObjectTranslation>

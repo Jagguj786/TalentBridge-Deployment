@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Candidate</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Candidates</value>
+    </caseValues>
+    <layouts>
+        <layout>Candidate Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Candidate Layout - Recruiting Manager</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Candidate Summary --></label>
+        <name>Candidate_Summary</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- External Candidate --></label>
+        <name>External_Candidate</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Internal Candidate --></label>
+        <name>Internal_Candidate</name>
+    </recordTypes>
+    <sharingReasons>
+        <label><!-- Hiring Team Access --></label>
+        <name>Hiring_Team_Access</name>
+    </sharingReasons>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

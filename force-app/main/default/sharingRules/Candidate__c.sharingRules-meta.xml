@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Share_Integration_Owned_Candidates_with_Recruiters</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Share Integration-Owned Candidates with Recruiters</label>
+        <sharedTo>
+            <group>Recruiter</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Integration_Users</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Share_Recruiter_Owned_Candidates_with_Recruiters</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Share Recruiter-Owned Candidates with Recruiters</label>
+        <sharedTo>
+            <group>Recruiter</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Recruiter</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

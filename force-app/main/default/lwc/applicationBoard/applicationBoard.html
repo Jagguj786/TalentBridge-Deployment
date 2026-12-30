@@ -1,0 +1,98 @@
+<template>
+    <lightning-card title="Application Board" icon-name="standard:record">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            title="Refresh"
+            onclick={handleRefresh}>
+        </lightning-button-icon>
+
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+            <lightning-input
+                type="search"
+                label="Search"
+                variant="label-hidden"
+                placeholder="Search by candidate or requisition"
+                onchange={handleSearch}>
+            </lightning-input>
+        </div>
+
+        <div class="slds-scrollable_x slds-var-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative slds-var-p-around_large">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:elseif={hasRows}>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col">Candidate</th>
+                            <th scope="col">Requisition</th>
+                            <th scope="col">Applied</th>
+                            <th scope="col">Resume score</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key}>
+                                <td>
+                                    <a href="#" data-id={row.id} onclick={handleOpenRecord}>{row.candidateName}</a>
+                                </td>
+                                <td>{row.requisitionTitle}</td>
+                                <td>{row.appliedDate}</td>
+                                <td>
+                                    <template lwc:if={row.hasScore}>{row.resumeScore}</template>
+                                    <template lwc:else>-</template>
+                                </td>
+                                <td>
+                                    <lightning-combobox
+                                        label="Status"
+                                        variant="label-hidden"
+                                        data-id={row.id}
+                                        value={row.status}
+                                        options={statusOptions}
+                                        disabled={row.disabled}
+                                        onchange={handleStatusChange}>
+                                    </lightning-combobox>
+                                    <template lwc:if={row.askReason}>
+                                        <lightning-combobox
+                                            label="Rejection reason"
+                                            placeholder="Select a reason"
+                                            data-id={row.id}
+                                            value={row.reason}
+                                            options={reasonOptions}
+                                            disabled={row.disabled}
+                                            onchange={handleReasonChange}>
+                                        </lightning-combobox>
+                                        <div class="slds-var-m-top_x-small">
+                                            <lightning-button
+                                                label="Confirm"
+                                                variant="destructive"
+                                                data-id={row.id}
+                                                disabled={row.disabled}
+                                                onclick={handleConfirmReject}>
+                                            </lightning-button>
+                                            <lightning-button
+                                                label="Cancel"
+                                                class="slds-var-m-left_x-small"
+                                                data-id={row.id}
+                                                disabled={row.disabled}
+                                                onclick={handleCancelReject}>
+                                            </lightning-button>
+                                        </div>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+            <template lwc:else>
+                <p class="slds-var-p-around_medium">No open applications match.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
